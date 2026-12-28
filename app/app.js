@@ -688,7 +688,7 @@ $("#hAy").onclick=()=>{tfPos=hourVod();location.hash="tafsir"};$("#setBtn").oncl
 /* آية اليوم: تشغيل مستقل من الزر العلوي فقط، بلا شريط تشغيل، يتوقف تلقائياً عند نهاية الآية */
 const SKPRV=(()=>{try{return !(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())&&/claudeusercontent|\.frame\.|claude\.ai/.test(location.host)}catch(e){return false}})();
 const HAY={el:new Audio(),on:false,en:null,key:""};HAY.el.preload="none";
-function hayUi(){const b=$("#hAyP");if(!b)return;b.classList.toggle("on",HAY.on);b.textContent=HAY.on?"⏸":"▶";b.setAttribute("aria-label",HAY.on?(LANG==="ar"?"إيقاف التلاوة":trS("إيقاف التلاوة")):(LANG==="ar"?"استمع لآية اليوم":trS("استمع لآية اليوم")))}
+function hayUi(){const b=$("#hAyP");if(!b)return;b.classList.toggle("on",HAY.on);b.innerHTML=HAY.on?`<svg class="hI" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/></svg>`:`<svg class="hI" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>`;b.setAttribute("aria-label",HAY.on?(LANG==="ar"?"إيقاف التلاوة":trS("إيقاف التلاوة")):(LANG==="ar"?"استمع لآية اليوم":trS("استمع لآية اليوم")))}
 function hayStop(){try{HAY.el.pause()}catch(e){}HAY.on=false;hayUi()}
 async function hayPlay(){const[s,a]=hourVod();try{if(AU.el&&!AU.el.paused)AU.el.pause()}catch(e){}try{advStop&&advStop()}catch(e){}
  const el=HAY.el;HAY.en=null;HAY.on=true;HAY.i=0;HAY.s=s;HAY.a=a;hayUi();hayLoad()}
@@ -3247,29 +3247,28 @@ function qScroller(e){if(QVIEW==="page"&&$("#mpS")){const S=$("#mpS");if(S.class
 /* تكرار السورة / الانتقال للسورة التالية: يُصفَّر العداد عند بدء تشغيل جديد من المستخدم */
 {const _p=auPlay;auPlay=function(s,a,o){if(AU._srInt)AU._srInt=false;else AU.srCnt=0;return _p(s,a,o)}}
 
-/* ---------- أسهم يمين/يسار لكل شريط يتحرك أفقياً (للابتوب والفأرة بدون شاشة لمس) ---------- */
-{let mouse=false;const fine=()=>{try{return mouse||LS.get("hsArr",0)===1||matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(any-hover:hover) and (any-pointer:fine)").matches}catch(e){return false}};addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&!mouse){mouse=true;setTimeout(()=>scan(),50)}},{passive:true});
- const M=new Map();let rq=0,sq=0;
- const isRtl=e=>getComputedStyle(e).direction==="rtl";
- const mk=(sc,side)=>{const b=document.createElement("button");b.type="button";b.className="hsArr "+side;b.setAttribute("aria-label",side==="r"?"يمين":"يسار");b.setAttribute("data-notr","");b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${side==="r"?"M9 5l7 7-7 7":"M15 5l-7 7 7 7"}"/></svg>`;
-  b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const w=Math.max(120,sc.clientWidth*.75);sc.scrollBy({left:side==="r"?w:-w,behavior:"smooth"});setTimeout(upd,380)});document.body.appendChild(b);return b};
- const cand=e=>{if(!e||e.closest("#mpS,.hsArr,svg,textarea,select,input"))return false;if(e.scrollWidth-e.clientWidth<10||e.clientWidth<60)return false;const o=getComputedStyle(e).overflowX;return o==="auto"||o==="scroll"};
- function scan(){sq=0;if(!fine()){M.forEach(v=>{v.l.remove();v.r.remove()});M.clear();return}
-  const roots=[...document.querySelectorAll(".view.on,.sheet:not([hidden]),[role=dialog]:not([hidden]),#qRead:not([hidden]),.skPop,#plBar:not([hidden])")];const seen=new Set();
-  roots.forEach(r=>{[r,...r.querySelectorAll("*")].forEach(e=>{if(e.scrollWidth-e.clientWidth>=10&&cand(e))seen.add(e)})});
-  M.forEach((v,e)=>{if(!seen.has(e)||!e.isConnected){v.l.remove();v.r.remove();M.delete(e)}});
-  seen.forEach(e=>{if(!M.has(e)){const v={l:mk(e,"l"),r:mk(e,"r")};M.set(e,v);e.addEventListener("scroll",upd,{passive:true})}});upd()}
- function place(){rq=0;M.forEach((v,e)=>{const r=e.getBoundingClientRect(),vis=r.width>60&&r.height>16&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
-   let top=false;if(vis){v.l.style.pointerEvents=v.r.style.pointerEvents="none";const px=Math.min(innerWidth-2,Math.max(2,r.left+r.width/2)),py=Math.min(innerHeight-2,Math.max(2,r.top+r.height/2)),h=document.elementFromPoint(px,py);top=!!h&&(e.contains(h)||h===e);v.l.style.pointerEvents=v.r.style.pointerEvents=""}
-   const max=e.scrollWidth-e.clientWidth,x=e.scrollLeft,rt=isRtl(e);const canR=rt?x<-2:x<max-2,canL=rt?x>-max+2:x>2;const sz=Math.max(30,Math.min(40,r.height-4)),y=r.top+r.height/2-sz/2;
-   const vl=Math.max(r.left,0),vr=Math.min(r.right,innerWidth);[[v.l,canL,vl+4],[v.r,canR,vr-sz-4]].forEach(([b,ok,lx])=>{const on=vis&&top;b.classList.toggle("on",on);b.classList.toggle("dis",!ok);if(on){b.style.cssText=`left:${Math.round(lx)}px;top:${Math.round(y)}px;width:${sz}px;height:${sz}px`}})})}
- const upd=()=>{if(!rq)rq=requestAnimationFrame(place)};const later=()=>{if(!sq)sq=setTimeout(scan,350)};
- addEventListener("scroll",upd,{passive:true,capture:true});addEventListener("resize",later);addEventListener("hashchange",later);
- try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]})}catch(e){}
- setTimeout(scan,1500);setInterval(()=>{if(M.size)upd()},1000);
- /* أسهم لوحة المفاتيح ← → على الشريط الذي تحت الفأرة */
- let hov=null;document.addEventListener("mouseover",e=>{let n=e.target;while(n&&n!==document.body&&!M.has(n))n=n.parentElement;hov=n&&M.has(n)?n:null},{passive:true});
- document.addEventListener("keydown",e=>{if(!hov||!(e.key==="ArrowLeft"||e.key==="ArrowRight")||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""))return;e.preventDefault();e.stopPropagation();const w=Math.max(120,hov.clientWidth*.6);hov.scrollBy({left:e.key==="ArrowRight"?w:-w,behavior:"smooth"})},true)}
+/* ---------- أسهم يمين/يسار لكل شريط يتحرك أفقياً (للابتوب والفأرة بدون شاشة لمس): زران منسّقان على طرفي الشريط ---------- */
+{let mouse=false;const fine=()=>{try{return mouse||LS.get("hsArr",0)===1||matchMedia("(hover:hover) and (pointer:fine)").matches||matchMedia("(any-hover:hover) and (any-pointer:fine)").matches}catch(e){return false}};
+ addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&!mouse){mouse=true;later()}},{passive:true});
+ const W=new Set();let sq=0,rq=0;
+ const svg=d=>`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+ const cand=e=>{if(!e||!e.isConnected||e.closest("#mpS,.hsWrap>.hsArr,textarea,select,input,svg"))return false;if(e.parentElement&&e.parentElement.classList.contains("hsWrap"))return false;if(e.scrollWidth-e.clientWidth<10||e.clientWidth<80)return false;const o=getComputedStyle(e).overflowX;return o==="auto"||o==="scroll"};
+ function wrap(sc){const w=document.createElement("div");w.className="hsWrap";const cs=getComputedStyle(sc);w.style.marginTop=cs.marginTop;w.style.marginBottom=cs.marginBottom;
+  const mk=side=>{const b=document.createElement("button");b.type="button";b.className="hsArr "+side;b.setAttribute("data-notr","");b.setAttribute("aria-label",side==="r"?"يمين":"يسار");b.innerHTML=svg(side==="r"?"M9 5l7 7-7 7":"M15 5l-7 7 7 7");
+   b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const d=Math.max(120,sc.clientWidth*.7);sc.scrollBy({left:side==="r"?d:-d,behavior:"smooth"})});return b};
+  const R=mk("r"),L=mk("l");sc.parentNode.insertBefore(w,sc);w.append(R,sc,L);if(getComputedStyle(w).direction!=="rtl"){R.style.order=3;sc.style.order=2;L.style.order=1}sc.classList.add("hsSc");sc.addEventListener("scroll",()=>upd(w),{passive:true});W.add(w);upd(w)}
+ function upd(w){const sc=w.children[1];if(!sc)return;const max=sc.scrollWidth-sc.clientWidth,x=sc.scrollLeft,rt=getComputedStyle(sc).direction==="rtl",canR=rt?x<-2:x<max-2,canL=rt?x>-max+2:x>2;
+  w.classList.toggle("none",max<6);w.children[0].classList.toggle("dis",!canR);w.children[2].classList.toggle("dis",!canL)}
+ function unwrap(w){const sc=w.children[1];if(sc&&w.parentNode){sc.classList.remove("hsSc");w.parentNode.insertBefore(sc,w)}w.remove();W.delete(w)}
+ function scan(){sq=0;W.forEach(w=>{if(!w.isConnected||!w.children[1])W.delete(w)});if(!fine()){W.forEach(unwrap);return}
+  const roots=[...document.querySelectorAll(".view.on,.sheet:not([hidden]),[role=dialog]:not([hidden]),#qRead:not([hidden]),.skPop,#plBar:not([hidden])")];
+  roots.forEach(r=>{r.querySelectorAll("*").forEach(e=>{if(e.scrollWidth-e.clientWidth>=10&&cand(e))wrap(e)})});W.forEach(upd)}
+ const later=()=>{if(!sq)sq=setTimeout(scan,250)};
+ addEventListener("resize",()=>{later();W.forEach(upd)});addEventListener("hashchange",later);
+ try{new MutationObserver(ms=>{for(const m of ms){if(m.target&&m.target.closest&&m.target.closest(".hsArr"))continue;later();break}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]})}catch(e){}
+ setTimeout(scan,1200);setInterval(()=>W.forEach(upd),1500);
+ let hov=null;document.addEventListener("mouseover",e=>{const w=e.target.closest&&e.target.closest(".hsWrap");hov=w?w.children[1]:null},{passive:true});
+ document.addEventListener("keydown",e=>{if(!hov||!(e.key==="ArrowLeft"||e.key==="ArrowRight")||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""))return;e.preventDefault();e.stopPropagation();const d=Math.max(120,hov.clientWidth*.6);hov.scrollBy({left:e.key==="ArrowRight"?d:-d,behavior:"smooth"})},true)}
 
 /* ---------- أصوات اللمس (تُولَّد بالكود، هادئة جداً، ويمكن إيقافها من الإعدادات) ---------- */
 {let AC=null,NB=null,OUT=null,lastT=0,lastK=0,navT=0;
