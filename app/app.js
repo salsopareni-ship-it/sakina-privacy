@@ -3245,6 +3245,30 @@ function qScroller(e){if(QVIEW==="page"&&$("#mpS")){const S=$("#mpS");if(S.class
 /* تكرار السورة / الانتقال للسورة التالية: يُصفَّر العداد عند بدء تشغيل جديد من المستخدم */
 {const _p=auPlay;auPlay=function(s,a,o){if(AU._srInt)AU._srInt=false;else AU.srCnt=0;return _p(s,a,o)}}
 
+/* ---------- أسهم يمين/يسار لكل شريط يتحرك أفقياً (للابتوب والفأرة بدون شاشة لمس) ---------- */
+{const fine=()=>{try{return LS.get("hsArr",0)===1||(matchMedia("(hover:hover) and (pointer:fine)").matches)}catch(e){return false}};
+ const M=new Map();let rq=0,sq=0;
+ const isRtl=e=>getComputedStyle(e).direction==="rtl";
+ const mk=(sc,side)=>{const b=document.createElement("button");b.type="button";b.className="hsArr "+side;b.setAttribute("aria-label",side==="r"?"يمين":"يسار");b.setAttribute("data-notr","");b.innerHTML=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${side==="r"?"M9 5l7 7-7 7":"M15 5l-7 7 7 7"}"/></svg>`;
+  b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();const w=Math.max(120,sc.clientWidth*.75);sc.scrollBy({left:side==="r"?w:-w,behavior:"smooth"});setTimeout(upd,380)});document.body.appendChild(b);return b};
+ const cand=e=>{if(!e||e.closest("#mpS,.hsArr,svg,textarea,select,input"))return false;if(e.scrollWidth-e.clientWidth<10||e.clientWidth<60)return false;const o=getComputedStyle(e).overflowX;return o==="auto"||o==="scroll"};
+ function scan(){sq=0;if(!fine()){M.forEach(v=>{v.l.remove();v.r.remove()});M.clear();return}
+  const roots=[...document.querySelectorAll(".view.on,.sheet:not([hidden]),[role=dialog]:not([hidden]),#qRead:not([hidden]),.skPop,#plBar:not([hidden])")];const seen=new Set();
+  roots.forEach(r=>{[r,...r.querySelectorAll("*")].forEach(e=>{if(e.scrollWidth-e.clientWidth>=10&&cand(e))seen.add(e)})});
+  M.forEach((v,e)=>{if(!seen.has(e)||!e.isConnected){v.l.remove();v.r.remove();M.delete(e)}});
+  seen.forEach(e=>{if(!M.has(e)){const v={l:mk(e,"l"),r:mk(e,"r")};M.set(e,v);e.addEventListener("scroll",upd,{passive:true})}});upd()}
+ function place(){rq=0;M.forEach((v,e)=>{const r=e.getBoundingClientRect(),vis=r.width>60&&r.height>16&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
+   let top=false;if(vis){v.l.style.pointerEvents=v.r.style.pointerEvents="none";const px=Math.min(innerWidth-2,Math.max(2,r.left+r.width/2)),py=Math.min(innerHeight-2,Math.max(2,r.top+r.height/2)),h=document.elementFromPoint(px,py);top=!!h&&(e.contains(h)||h===e);v.l.style.pointerEvents=v.r.style.pointerEvents=""}
+   const max=e.scrollWidth-e.clientWidth,x=e.scrollLeft,rt=isRtl(e);const canR=rt?x<-2:x<max-2,canL=rt?x>-max+2:x>2;const sz=Math.max(26,Math.min(36,r.height-6)),y=r.top+r.height/2-sz/2;
+   [[v.l,canL,r.left+2],[v.r,canR,r.right-sz-2]].forEach(([b,ok,lx])=>{const on=vis&&top&&ok;b.classList.toggle("on",on);if(on){b.style.cssText=`left:${Math.round(lx)}px;top:${Math.round(y)}px;width:${sz}px;height:${sz}px`}})})}
+ const upd=()=>{if(!rq)rq=requestAnimationFrame(place)};const later=()=>{if(!sq)sq=setTimeout(scan,350)};
+ addEventListener("scroll",upd,{passive:true,capture:true});addEventListener("resize",later);addEventListener("hashchange",later);
+ try{new MutationObserver(later).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","class"]})}catch(e){}
+ setTimeout(scan,1500);setInterval(()=>{if(M.size)upd()},1000);
+ /* أسهم لوحة المفاتيح ← → على الشريط الذي تحت الفأرة */
+ let hov=null;document.addEventListener("mouseover",e=>{let n=e.target;while(n&&n!==document.body&&!M.has(n))n=n.parentElement;hov=n&&M.has(n)?n:null},{passive:true});
+ document.addEventListener("keydown",e=>{if(!hov||!(e.key==="ArrowLeft"||e.key==="ArrowRight")||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||""))return;e.preventDefault();e.stopPropagation();const w=Math.max(120,hov.clientWidth*.6);hov.scrollBy({left:e.key==="ArrowRight"?w:-w,behavior:"smooth"})},true)}
+
 /* ---------- أصوات اللمس (تُولَّد بالكود، هادئة جداً، ويمكن إيقافها من الإعدادات) ---------- */
 {let AC=null,NB=null,OUT=null,lastT=0,lastK=0,navT=0;
  const on=(sc)=>{try{if(typeof P!=="undefined"&&P.r&&(sc?P.r.ssnd===0:P.r.tsnd===0))return false;if(typeof AU!=="undefined"&&AU.on&&AU.el&&!AU.el.paused)return false;if(typeof ADA!=="undefined"&&ADA&&!ADA.paused)return false;if(document.hidden)return false;if(document.body.classList.contains("clOn"))return false}catch(e){}return true};
