@@ -1,1 +1,17 @@
-{"v": "2.7.14", "msg": "", "msgs": {"ar": "مركز موحّد للإشعارات والأذونات، ودجت المواقيت وآية اليوم، تحميل القرآن والاستماع بدون إنترنت، صورة المسجد أثناء الأذان، وتحسينات في الأداء والحماية.", "en": "Unified notifications & permissions center, prayer-times and verse-of-the-day widgets, offline Quran download & listening, mosque image during the adhan, plus performance & security improvements.", "tr": "Birleşik bildirim ve izin merkezi, vakit ve günün ayeti widget'ları, çevrimdışı Kur'an indirme ve dinleme, ezan sırasında cami görseli, performans ve güvenlik iyileştirmeleri.", "de": "Zentrale für Benachrichtigungen und Berechtigungen, Widgets für Gebetszeiten und Vers des Tages, Koran offline laden und hören, Moschee-Bild beim Adhan, Leistungs- und Sicherheitsverbesserungen.", "es": "Centro unificado de notificaciones y permisos, widgets de horarios y aleya del día, descarga y escucha del Corán sin conexión, imagen de mezquita durante el adhan, y mejoras de rendimiento y seguridad.", "fr": "Centre unifié de notifications et autorisations, widgets horaires et verset du jour, téléchargement et écoute du Coran hors ligne, image de mosquée pendant l'adhan, et améliorations de performance et de sécurité.", "ur": "اطلاعات اور اجازتوں کا مشترکہ مرکز، اوقات اور آج کی آیت کے ویجیٹ، انٹرنیٹ کے بغیر قرآن ڈاؤن لوڈ اور سماعت، اذان کے دوران مسجد کی تصویر، اور کارکردگی و حفاظت میں بہتری۔", "hi": "नोटिफ़िकेशन और अनुमतियों का एकीकृत केंद्र, नमाज़ समय व आज की आयत विजेट, बिना इंटरनेट क़ुरआन डाउनलोड व श्रवण, अज़ान के दौरान मस्जिद की तस्वीर, और प्रदर्शन व सुरक्षा सुधार।", "zh": "统一的通知与权限中心、礼拜时间与今日经文小组件、离线下载与收听古兰经、宣礼时显示清真寺图片，以及性能与安全改进。", "bn": "বিজ্ঞপ্তি ও অনুমতির একীভূত কেন্দ্র, নামাজের সময় ও আজকের আয়াত উইজেট, ইন্টারনেট ছাড়া কুরআন ডাউনলোড ও শ্রবণ, আজানের সময় মসজিদের ছবি, এবং পারফরম্যান্স ও নিরাপত্তা উন্নতি।", "id": "Pusat notifikasi & izin terpadu, widget jadwal salat dan ayat hari ini, unduh & dengar Al-Qur'an offline, gambar masjid saat azan, serta peningkatan performa & keamanan.", "fil": "Pinag-isang sentro ng mga abiso at pahintulot, widget ng oras ng dasal at talata ngayong araw, offline na pag-download at pakikinig ng Quran, larawan ng moske tuwing adhan, at pagpapabuti sa performance at seguridad."}}
+{
+  "v": "2.7.16",
+  "msgs": {
+    "ar": "تحديث جديد لسكينة ✨ تحسينات على الأذان والودجت والإشعارات مع إصلاحات. اضغط للتحديث 🤍",
+    "en": "New Sakina update ✨ Improvements to the adhan, widget and notifications, plus fixes. Tap to update 🤍",
+    "tr": "Yeni Sakina güncellemesi ✨ Ezan, widget ve bildirimlerde iyileştirmeler ve düzeltmeler. Güncellemek için dokun 🤍",
+    "de": "Neues Sakina-Update ✨ Verbesserungen bei Adhan, Widget und Benachrichtigungen sowie Fehlerbehebungen. Zum Aktualisieren tippen 🤍",
+    "es": "Nueva actualización de Sakina ✨ Mejoras en el adhan, el widget y las notificaciones, además de correcciones. Toca para actualizar 🤍",
+    "fr": "Nouvelle mise à jour de Sakina ✨ Améliorations de l'adhan, du widget et des notifications, avec des corrections. Touchez pour mettre à jour 🤍",
+    "ur": "سکینہ کی نئی اپڈیٹ ✨ اذان، ویجٹ اور اطلاعات میں بہتری اور اصلاحات۔ اپڈیٹ کے لیے دبائیں 🤍",
+    "hi": "सकीना का नया अपडेट ✨ अज़ान, विजेट और नोटिफ़िकेशन में सुधार और फ़िक्स। अपडेट के लिए टैप करें 🤍",
+    "zh": "Sakina 新更新 ✨ 改进了宣礼、小部件和通知，并修复了问题。点击更新 🤍",
+    "bn": "সকিনার নতুন আপডেট ✨ আযান, উইজেট ও নোটিফিকেশনে উন্নতি এবং সংশোধন। আপডেট করতে ট্যাপ করুন 🤍",
+    "id": "Pembaruan Sakina baru ✨ Peningkatan pada azan, widget, dan notifikasi, serta perbaikan. Ketuk untuk memperbarui 🤍",
+    "fil": "Bagong update ng Sakina ✨ Mga pagpapabuti sa adhan, widget, at notification, at mga pag-aayos. I-tap para mag-update 🤍"
+  }
+}
