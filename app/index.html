@@ -976,7 +976,12 @@ html:not(.wk) .clCard{content-visibility:auto;contain-intrinsic-size:auto 114px}
 .advBox{display:grid;gap:6px;margin-top:6px}
 .advR{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s}
 .advR i{width:18px;height:18px;border-radius:50%;border:2px solid var(--mut);flex:none;position:relative}
-.advR.on{border-color:var(--tq);background:color-mix(in srgb,var(--tq) 8%,var(--card))}.advR.on i{border-color:var(--tq)}.advR.on i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--tq)}
+.advR.on{border-color:var(--tq);background:color-mix(in srgb,var(--tq) 8%,var(--card))}
+.advR.advLock{cursor:default;border-style:dashed;border-color:var(--tq);background:color-mix(in srgb,var(--tq) 6%,var(--card))}
+.advR.advLock i{border:none;width:auto;height:auto;font-size:18px}
+.advR.advLock b{color:var(--tq)}
+.advGrpT{font-weight:800;font-size:.9rem;color:var(--tq);margin:12px 2px 6px;opacity:.9}
+.advGrpT:first-child{margin-top:2px}.advR.on i{border-color:var(--tq)}.advR.on i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--tq)}
 .advR b{flex:1;font-size:15px}.advR em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#c9a24a;border-radius:99px;padding:2px 8px}
 .advP{width:36px;height:36px;border-radius:50%;border:0;background:var(--tq);color:#fff;font-size:13px;flex:none;cursor:pointer}.advP.on{background:#c9a24a}
 .skLg{display:inline-block;flex:none;width:40px;height:40px;border-radius:24%;background:var(--skIco) center/cover no-repeat;box-shadow:0 0 0 1.5px rgba(233,196,106,.85),0 6px 16px -6px rgba(0,0,0,.45);vertical-align:middle}.skLg.skXL{display:block;width:92px;height:92px;margin:4px auto 10px}.ded .skLg{display:block;margin:0 auto}.ctcMail{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--tq2);color:light-dark(var(--tq),var(--tqL));font:700 15px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all}
